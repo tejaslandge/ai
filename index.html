@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <title>AI Tools &amp; Automation in Web Development</title>
-<meta name="claude:search" content="An interactive single-page course on how AI tools and automation are used in web development. Covers AI's growing role in modern web design and coding, and the three main categories of tools: coding copilots, design assistants, and automation platforms. Built as a scrollable lesson page with a sticky section nav that highlights where you are. Works well as classroom teaching material, a lecture outline, or self-study notes on AI in web dev.">
+<meta name="claude:search" content="An interactive single-page course on how AI tools and automation are used in web development. Covers AI's growing role in modern web design and coding, and the three main categories of tools: coding copilots, design assistants, and automation platforms. Each tool type includes a small hands-on demo — a code-completion example, a style-switching mockup, and a deploy-pipeline animation — so learners see each concept in action. Built as a scrollable lesson page with a sticky section nav that highlights where you are. Works well as classroom teaching material, a lecture outline, or self-study notes on AI in web dev.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -116,6 +116,43 @@
     .hero{ padding:40px 0 28px; }
     section.lesson{ padding:36px 0; }
   }
+
+  .demo{ margin-top:18px; }
+  .demo-label{ font-family:'Space Grotesk',sans-serif; font-size:12px; font-weight:600; color:var(--muted); margin:0 0 8px; }
+  .demo-btn{
+    font-family:'Space Grotesk',sans-serif; font-size:13px; font-weight:600;
+    padding:8px 14px; border-radius:6px; border:1px solid var(--cat-color);
+    background:transparent; color:var(--cat-color); cursor:pointer; margin:0 8px 8px 0;
+  }
+  .demo-btn:hover{ background:var(--cat-soft); }
+  .demo-btn:disabled{ opacity:.55; cursor:default; }
+
+  .code-box{
+    background:#1E2430; color:#D7DBE0; font-family:Consolas,'SFMono-Regular',monospace;
+    font-size:13px; padding:14px 16px; border-radius:8px; margin:0 0 10px;
+    white-space:pre-wrap; overflow-x:auto;
+  }
+  .code-comment{ color:#8B93A3; }
+  .code-fill{ color:#8FD6A8; opacity:0; transition:opacity .5s; }
+  .code-fill.show{ opacity:1; }
+
+  .mockup{ border:1px solid var(--border); border-radius:8px; overflow:hidden; background:var(--surface); margin-bottom:10px; max-width:280px; }
+  .mockup-bar{ height:14px; transition:background .3s; }
+  .mockup-box{ height:34px; margin:10px; border-radius:4px; transition:background .3s; }
+  .mockup.minimal .mockup-bar, .mockup.minimal .mockup-box{ background:#D9DCE2; }
+  .mockup.playful .mockup-bar{ background:#F2B705; }
+  .mockup.playful .mockup-box{ background:#F49FC1; }
+  .mockup.corporate .mockup-bar{ background:#2B3A55; }
+  .mockup.corporate .mockup-box{ background:#AEB9CC; }
+
+  .pipeline{ display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:12px; }
+  .pipeline .step{
+    padding:6px 12px; border-radius:6px; background:var(--border);
+    font-family:'Space Grotesk',sans-serif; font-size:13px; font-weight:600;
+    color:var(--muted); transition:background .3s, color .3s;
+  }
+  .pipeline .step.active{ background:var(--cat-color); color:#fff; }
+  .pipeline .arrow{ color:var(--muted); }
 </style>
 </head>
 <body>
@@ -193,6 +230,13 @@
         <li>Can work agentically: given a larger task, they plan the steps, write multiple files, and run commands to finish it</li>
       </ul>
       <p>Examples: GitHub Copilot, Claude Code, and similar AI pair-programming tools built into editors like VS Code or JetBrains IDEs.</p>
+      <div class="demo">
+        <p class="demo-label">Try it — prompt to code</p>
+        <pre class="code-box"><span class="code-comment">// validate an email address</span>
+function isValidEmail(email) {<span id="copilotFill" class="code-fill"></span>
+}</pre>
+        <button class="demo-btn" onclick="runCopilot(this)">Generate with AI →</button>
+      </div>
     </div>
 
     <div class="category">
@@ -208,6 +252,17 @@
         <li>Convert a design mockup into usable front-end code ("design-to-code")</li>
       </ul>
       <p>Especially useful for strong coders who are less confident designers, and for designers testing several directions quickly before committing to one.</p>
+      <div class="demo">
+        <p class="demo-label">Try it — same layout, three styles</p>
+        <div class="mockup minimal" id="mockup">
+          <div class="mockup-bar"></div>
+          <div class="mockup-box"></div>
+          <div class="mockup-box"></div>
+        </div>
+        <button class="demo-btn" onclick="setStyle('minimal')">Minimal</button>
+        <button class="demo-btn" onclick="setStyle('playful')">Playful</button>
+        <button class="demo-btn" onclick="setStyle('corporate')">Corporate</button>
+      </div>
     </div>
 
     <div class="category">
@@ -223,6 +278,19 @@
         <li><strong>Content automation</strong>, where AI drafts posts or product copy and a workflow tool publishes it after human approval</li>
       </ul>
       <p>Automation is what lets a small team maintain a site that would once have needed a much larger staff watching dashboards and running scripts by hand.</p>
+      <div class="demo">
+        <p class="demo-label">Try it — run a deploy</p>
+        <div class="pipeline" id="pipeline">
+          <span class="step">Push</span>
+          <span class="arrow">→</span>
+          <span class="step">Build</span>
+          <span class="arrow">→</span>
+          <span class="step">Test</span>
+          <span class="arrow">→</span>
+          <span class="step">Deploy</span>
+        </div>
+        <button class="demo-btn" id="pipelineBtn" onclick="runPipeline(this)">Run pipeline ▶</button>
+      </div>
     </div>
   </section>
 
@@ -265,6 +333,34 @@
     }, { rootMargin: '-45% 0px -50% 0px', threshold: 0 });
     sections.forEach(function(s){ if(s) io.observe(s); });
   })();
+
+  function runCopilot(btn){
+    var fill = document.getElementById('copilotFill');
+    fill.textContent = '\n  return /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email);';
+    requestAnimationFrame(function(){ fill.classList.add('show'); });
+    btn.textContent = 'Generated ✓';
+    btn.disabled = true;
+  }
+
+  function setStyle(name){
+    var m = document.getElementById('mockup');
+    m.classList.remove('minimal','playful','corporate');
+    m.classList.add(name);
+  }
+
+  function runPipeline(btn){
+    var steps = document.querySelectorAll('#pipeline .step');
+    btn.disabled = true;
+    btn.textContent = 'Running…';
+    steps.forEach(function(s){ s.classList.remove('active'); });
+    steps.forEach(function(s, i){
+      setTimeout(function(){
+        s.classList.add('active');
+        if(i === steps.length - 1){ btn.textContent = 'Deployed ✅'; }
+      }, (i + 1) * 500);
+    });
+    setTimeout(function(){ btn.disabled = false; btn.textContent = 'Run pipeline ▶'; }, (steps.length + 1) * 500 + 800);
+  }
 </script>
 </body>
 </html>
