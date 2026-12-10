@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>AI Tools &amp; Automation in Web Development</title>
+<meta name="claude:search" content="An interactive single-page course on how AI tools and automation are used in web development. Covers AI's growing role in modern web design and coding, and the three main categories of tools: coding copilots, design assistants, and automation platforms. Built as a scrollable lesson page with a sticky section nav that highlights where you are. Works well as classroom teaching material, a lecture outline, or self-study notes on AI in web dev.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F4F5F7; --surface:#FFFFFF; --ink:#14171F; --muted:#5B6170;
+    --accent:#1F6F78; --accent-soft:#DEEEEF; --border:#E1E4E9; --gold:#A8791A;
+    --cat-1:#3A4F9E; --cat-1-soft:#E6E9F7;
+    --cat-2:#8A3F6B; --cat-2-soft:#F4E6EE;
+    --cat-3:#1F6F78; --cat-3-soft:#DEEEEF;
+    color-scheme: light dark;
+    box-sizing: border-box;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:#11151A; --surface:#171C22; --ink:#E7E9ED; --muted:#9AA3AF;
+      --accent:#59C2CC; --accent-soft:#1C363A; --border:#262C34; --gold:#E0BB4E;
+      --cat-1:#8E9EE8; --cat-1-soft:#242A45;
+      --cat-2:#D98FB8; --cat-2-soft:#3A2432;
+      --cat-3:#59C2CC; --cat-3-soft:#1C363A;
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#11151A; --surface:#171C22; --ink:#E7E9ED; --muted:#9AA3AF;
+    --accent:#59C2CC; --accent-soft:#1C363A; --border:#262C34; --gold:#E0BB4E;
+    --cat-1:#8E9EE8; --cat-1-soft:#242A45;
+    --cat-2:#D98FB8; --cat-2-soft:#3A2432;
+    --cat-3:#59C2CC; --cat-3-soft:#1C363A;
+  }
+  html{scroll-behavior:smooth; scroll-padding-top: calc(64px + env(safe-area-inset-top, 0px));}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto;} }
+  *{box-sizing:border-box;}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family: Georgia, 'Iowan Old Style', 'Palatino Linotype', serif;
+    line-height:1.65; -webkit-font-smoothing:antialiased;
+  }
+  body::before{
+    content:""; position:fixed; inset:0 0 auto; height:env(safe-area-inset-top, 0px);
+    z-index:20; background:var(--surface);
+  }
+  h1,h2,h3,.brand,nav a{ font-family:'Space Grotesk', system-ui, sans-serif; }
+  a{color:var(--accent);}
+  :focus-visible{ outline:2px solid var(--accent); outline-offset:3px; }
+
+  header.topbar{
+    position:sticky; top:0; z-index:10;
+    padding-top: env(safe-area-inset-top, 0px);
+    background:var(--surface); border-bottom:1px solid var(--border);
+  }
+  .topbar-inner{
+    max-width:860px; margin:0 auto; padding:14px 20px;
+    display:flex; align-items:center; gap:24px;
+  }
+  .brand{ font-weight:700; font-size:15px; white-space:nowrap; flex-shrink:0; }
+  nav.toc{ display:flex; gap:18px; overflow-x:auto; scrollbar-width:none; }
+  nav.toc::-webkit-scrollbar{ display:none; }
+  nav.toc a{
+    text-decoration:none; color:var(--muted); font-size:14px; font-weight:500;
+    white-space:nowrap; padding:4px 2px; border-bottom:2px solid transparent;
+  }
+  nav.toc a.active{ color:var(--ink); border-bottom-color:var(--accent); }
+
+  main{ max-width:700px; margin:0 auto; padding:0 20px; }
+
+  .hero{ padding:56px 0 40px; border-bottom:1px solid var(--border); }
+  .hero .kicker{ color:var(--accent); font-weight:600; font-size:14px; font-family:'Space Grotesk',sans-serif; margin:0 0 10px; }
+  .hero h1{ font-size:clamp(28px,5vw,40px); line-height:1.15; margin:0 0 16px; max-width:14ch; }
+  .hero p{ color:var(--muted); font-size:17px; max-width:56ch; margin:0 0 20px; }
+  .objectives{ background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:18px 22px; }
+  .objectives p{ margin:0 0 8px; font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:13px; color:var(--muted); }
+  .objectives ul{ margin:0; padding-left:20px; color:var(--ink); font-size:15px; }
+  .objectives li{ margin-bottom:4px; }
+
+  section.lesson{ padding:48px 0; border-bottom:1px solid var(--border); }
+  section.lesson:last-of-type{ border-bottom:none; }
+  .lesson-label{ font-family:'Space Grotesk',sans-serif; font-size:13px; font-weight:600; color:var(--accent); margin:0 0 8px; }
+  section.lesson h2{ font-size:26px; margin:0 0 18px; }
+  section.lesson p{ max-width:66ch; margin:0 0 16px; }
+  section.lesson ul{ max-width:62ch; padding-left:20px; margin:0 0 16px; }
+  section.lesson li{ margin-bottom:6px; }
+
+  .category{
+    border-left:3px solid var(--cat-color); background:var(--cat-soft);
+    border-radius:0 8px 8px 0; padding:20px 22px; margin:22px 0;
+  }
+  .category-head{ display:flex; align-items:center; gap:10px; margin-bottom:10px; }
+  .category-head svg{ width:22px; height:22px; stroke:var(--cat-color); flex-shrink:0; }
+  .category-head h3{ margin:0; font-size:18px; color:var(--cat-color); }
+  .category p, .category ul{ max-width:60ch; }
+  .category:nth-of-type(1){ --cat-color:var(--cat-1); --cat-soft:var(--cat-1-soft); }
+  .category:nth-of-type(2){ --cat-color:var(--cat-2); --cat-soft:var(--cat-2-soft); }
+  .category:nth-of-type(3){ --cat-color:var(--cat-3); --cat-soft:var(--cat-3-soft); }
+
+  .takeaways{ background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:22px 24px; margin-bottom:22px; }
+  .takeaways p.label{ font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:13px; color:var(--muted); margin:0 0 8px; }
+  .discuss{ list-style:none; padding:0; margin:0; counter-reset:q; }
+  .discuss li{ counter-increment:q; padding-left:34px; position:relative; margin-bottom:14px; }
+  .discuss li::before{
+    content:counter(q); position:absolute; left:0; top:0;
+    width:24px; height:24px; border-radius:50%; background:var(--accent-soft);
+    color:var(--accent); font-family:'Space Grotesk',sans-serif; font-weight:700;
+    font-size:13px; display:flex; align-items:center; justify-content:center;
+  }
+  footer{ max-width:700px; margin:0 auto; padding:30px 20px 60px; color:var(--muted); font-size:13px; }
+  @media (max-width:640px){
+    .hero{ padding:40px 0 28px; }
+    section.lesson{ padding:36px 0; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <span class="brand">AI in Web Dev</span>
+    <nav class="toc" id="toc">
+      <a href="#intro">1. Introduction</a>
+      <a href="#role">2. Role of AI</a>
+      <a href="#tools">3. Tool Types</a>
+      <a href="#summary">4. Summary</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <p class="kicker">Lesson Series</p>
+    <h1>AI Tools and Automation in Web Development</h1>
+    <p>How artificial intelligence is changing the way websites and web applications get designed, built, and maintained — taught as four short lessons you can work through in order.</p>
+    <div class="objectives">
+      <p>By the end of this page you will be able to</p>
+      <ul>
+        <li>Explain why AI has become part of the standard web development toolkit</li>
+        <li>Describe where AI fits across the planning, design, coding, testing, and deployment stages</li>
+        <li>Name and distinguish the three main categories of AI tools: coding copilots, design assistants, and automation platforms</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="lesson" id="intro">
+    <p class="lesson-label">Lesson 1</p>
+    <h2>Introduction to AI in Web Development</h2>
+    <p>Artificial intelligence has moved from a research curiosity into an everyday part of the web developer's toolkit. Where developers once wrote every line of HTML, CSS, and JavaScript by hand, and designers mocked up every screen pixel by pixel, AI systems can now draft code, suggest layouts, generate content, and even test and deploy applications with minimal human intervention.</p>
+    <p>This shift built on three trends arriving at roughly the same time:</p>
+    <ul>
+      <li><strong>Large language models (LLMs)</strong>, trained on vast amounts of public code, able to understand natural-language instructions and produce working software.</li>
+      <li><strong>Generative design models</strong> that produce images, layouts, and UI components directly from a text prompt.</li>
+      <li><strong>Cloud automation platforms</strong> that connect tools together so repetitive tasks — testing, deployment, content updates — run without someone manually triggering each one.</li>
+    </ul>
+    <p>For anyone learning web development today, understanding AI is no longer optional. It sits alongside version control and a code editor as baseline, everyday knowledge.</p>
+  </section>
+
+  <section class="lesson" id="role">
+    <p class="lesson-label">Lesson 2</p>
+    <h2>The Role of AI in Modern Web Design and Coding</h2>
+    <p>AI now touches nearly every stage of a project's lifecycle, not just the coding step:</p>
+    <ul>
+      <li><strong>Planning</strong> — chatbots help brainstorm site structure, content outlines, and feature lists from a short description.</li>
+      <li><strong>Design</strong> — tools generate color palettes, layout mockups, and image assets, speeding the move from concept to prototype.</li>
+      <li><strong>Coding</strong> — assistants autocomplete functions, write boilerplate, translate between languages, and explain unfamiliar code.</li>
+      <li><strong>Testing &amp; QA</strong> — AI generates test cases and flags likely bugs, accessibility issues, or performance problems before launch.</li>
+      <li><strong>Deployment &amp; maintenance</strong> — automation handles builds and routine updates, often triggered by AI-driven decisions such as scaling based on predicted traffic.</li>
+      <li><strong>Personalization</strong> — once a site is live, AI tailors content or recommendations to each visitor in real time.</li>
+    </ul>
+    <p>The common thread: AI takes over repetitive, mechanical work so people can spend their time on the decisions that genuinely need human judgment — architecture, visual identity, and user experience priorities. AI tools are assistants, not replacements; their output still needs a developer or designer to review, test, and refine it.</p>
+  </section>
+
+  <section class="lesson" id="tools">
+    <p class="lesson-label">Lesson 3</p>
+    <h2>Types of AI Tools Used in Web Development</h2>
+    <p>AI tools for the web generally fall into three categories. They overlap in practice, but it helps to learn them separately first.</p>
+
+    <div class="category">
+      <div class="category-head">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="8 6 2 12 8 18"/><polyline points="16 6 22 12 16 18"/></svg>
+        <h3>Coding Copilots</h3>
+      </div>
+      <p>Embedded directly in the developer's workflow — usually inside a code editor or terminal. They:</p>
+      <ul>
+        <li>Autocomplete lines or whole functions as the developer types</li>
+        <li>Generate code from a natural-language prompt, such as "write a function that validates an email address"</li>
+        <li>Explain existing code, suggest fixes, and help refactor messy code</li>
+        <li>Can work agentically: given a larger task, they plan the steps, write multiple files, and run commands to finish it</li>
+      </ul>
+      <p>Examples: GitHub Copilot, Claude Code, and similar AI pair-programming tools built into editors like VS Code or JetBrains IDEs.</p>
+    </div>
+
+    <div class="category">
+      <div class="category-head">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".5"/><circle cx="17.5" cy="10.5" r=".5"/><circle cx="8.5" cy="7.5" r=".5"/><circle cx="6.5" cy="12.5" r=".5"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.9 0 1.5-.7 1.5-1.5 0-.4-.2-.8-.4-1.1-.2-.3-.4-.6-.4-1 0-.8.7-1.5 1.5-1.5H16c3.3 0 6-2.7 6-6 0-5-5-9.9-10-9.9z"/></svg>
+        <h3>Design Assistants</h3>
+      </div>
+      <p>Focus on the visual and user-experience side of a project rather than the underlying code. They:</p>
+      <ul>
+        <li>Generate UI mockups, wireframes, or full page layouts from a text description or rough sketch</li>
+        <li>Suggest color schemes, typography pairings, and spacing based on design conventions</li>
+        <li>Create or edit images, icons, and illustrations on demand</li>
+        <li>Convert a design mockup into usable front-end code ("design-to-code")</li>
+      </ul>
+      <p>Especially useful for strong coders who are less confident designers, and for designers testing several directions quickly before committing to one.</p>
+    </div>
+
+    <div class="category">
+      <div class="category-head">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        <h3>Automation Platforms</h3>
+      </div>
+      <p>Connect tools and services so routine tasks happen without a person manually triggering each step. In web development this includes:</p>
+      <ul>
+        <li><strong>CI/CD pipelines</strong> that automatically test and deploy code whenever a developer pushes a change</li>
+        <li><strong>Workflow tools</strong> that connect a CMS to social media, or sync form submissions to a database, often using AI to decide what action to take</li>
+        <li><strong>Monitoring and self-healing systems</strong> that detect problems on a live site and respond — restarting a service or scaling capacity — before users notice</li>
+        <li><strong>Content automation</strong>, where AI drafts posts or product copy and a workflow tool publishes it after human approval</li>
+      </ul>
+      <p>Automation is what lets a small team maintain a site that would once have needed a much larger staff watching dashboards and running scripts by hand.</p>
+    </div>
+  </section>
+
+  <section class="lesson" id="summary">
+    <p class="lesson-label">Lesson 4</p>
+    <h2>Summary and Discussion</h2>
+    <div class="takeaways">
+      <p class="label">Key takeaways</p>
+      <ul>
+        <li>AI now plays a role across the entire web development lifecycle, from initial planning through long-term maintenance.</li>
+        <li>Coding copilots, design assistants, and automation platforms are the three main tool categories, each covering a different part of the workflow.</li>
+        <li>AI tools speed up repetitive work but still depend on human oversight for judgment, quality, and correctness.</li>
+      </ul>
+    </div>
+    <p class="lesson-label" style="margin-bottom:12px;">Discuss in class</p>
+    <ol class="discuss">
+      <li>Which part of the web development process do you think benefits most from AI assistance, and why?</li>
+      <li>What risks might come from relying too heavily on AI-generated code or design without review?</li>
+      <li>Think of a past project — what task could an automation platform have handled for you?</li>
+    </ol>
+  </section>
+</main>
+
+<footer>Teaching notes — AI Tools and Automation in Web Development.</footer>
+
+<script>
+  (function(){
+    var links = Array.prototype.slice.call(document.querySelectorAll('#toc a'));
+    var sections = links.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+    if(!('IntersectionObserver' in window)) return;
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        var idx = sections.indexOf(entry.target);
+        if(idx === -1) return;
+        if(entry.isIntersecting){
+          links.forEach(function(l){ l.classList.remove('active'); });
+          links[idx].classList.add('active');
+        }
+      });
+    }, { rootMargin: '-45% 0px -50% 0px', threshold: 0 });
+    sections.forEach(function(s){ if(s) io.observe(s); });
+  })();
+</script>
+</body>
+</html>
